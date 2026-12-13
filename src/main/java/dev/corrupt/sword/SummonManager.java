@@ -107,7 +107,7 @@ public final class SummonManager {
                     hover = pos;
                     for (int i = 0; i < 3; i++)
                         world.spawnParticles(PURPLE, pos.x, pos.y + 1, pos.z, 2, 0.25, 0.8, 0.25, 0);
-                    world.spawnParticles(ParticleTypes.DRAGON_BREATH, pos.x, pos.y + 1, pos.z, 2, 0.2, 0.6, 0.2, 0.01);
+                    world.spawnParticles(ParticleTypes.Witch, pos.x, pos.y + 1, pos.z, 2, 0.2, 0.6, 0.2, 0.01);
                 } else { // PHASE 4: fly to hand
                     double f = (t - P3) / (double) (END - P3);
                     f = f * f;
@@ -126,7 +126,7 @@ public final class SummonManager {
                 if (!old.isEmpty()) p.getInventory().offerOrDrop(old);
                 world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ITEM_TRIDENT_RETURN, SoundCategory.PLAYERS, 1.5f, 0.6f);
                 world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 0.5f);
-                world.spawnParticles(ParticleTypes.DRAGON_BREATH, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.05);
+                world.spawnParticles(ParticleTypes.Witch, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.05);
                 p.removeStatusEffect(StatusEffects.SLOWNESS);
                 return true;
             }
@@ -141,8 +141,11 @@ public final class SummonManager {
                             + "transformation:{left_rotation:[0f,0f,0.3827f,0.9239f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.5f,2.5f,2.5f]}}",
                     dim, base.x, base.y - 1.6, base.z, tag);
             MinecraftServer server = world.getServer();
-            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), cmd);
-            List<DisplayEntity.ItemDisplayEntity> found = world.getEntitiesByType(EntityType.ITEM_DISPLAY,
+try {
+    server.getCommandManager().getDispatcher().execute(cmd, server.getCommandSource().withSilent());
+} catch (Exception e) {
+    CorruptSwordMod.LOGGER.error("Summon command failed", e);
+}            List<DisplayEntity.ItemDisplayEntity> found = world.getEntitiesByType(EntityType.ITEM_DISPLAY,
                     new Box(base.x - 3, base.y - 5, base.z - 3, base.x + 3, base.y + 5, base.z + 3),
                     e -> e.getCommandTags().contains(tag));
             if (!found.isEmpty()) display = found.get(0).getUuid();
