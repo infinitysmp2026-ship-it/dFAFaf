@@ -107,7 +107,7 @@ public final class SummonManager {
                     hover = pos;
                     for (int i = 0; i < 3; i++)
                         world.spawnParticles(PURPLE, pos.x, pos.y + 1, pos.z, 2, 0.25, 0.8, 0.25, 0);
-                    world.spawnParticles(ParticleTypes.Witch, pos.x, pos.y + 1, pos.z, 2, 0.2, 0.6, 0.2, 0.01);
+                    world.spawnParticles(ParticleTypes.WITCH, pos.x, pos.y + 1, pos.z, 2, 0.2, 0.6, 0.2, 0.01);
                 } else { // PHASE 4: fly to hand
                     double f = (t - P3) / (double) (END - P3);
                     f = f * f;
@@ -126,7 +126,7 @@ public final class SummonManager {
                 if (!old.isEmpty()) p.getInventory().offerOrDrop(old);
                 world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ITEM_TRIDENT_RETURN, SoundCategory.PLAYERS, 1.5f, 0.6f);
                 world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 0.5f);
-                world.spawnParticles(ParticleTypes.Witch, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.05);
+                world.spawnParticles(ParticleTypes.WITCH, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.05);
                 p.removeStatusEffect(StatusEffects.SLOWNESS);
                 return true;
             }
